@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreastCare AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <p class="eyebrow">Women’s Health Mini Project</p>
+            <h1>Breast Cancer Care </h1>
+            <p class="subtitle">
+                Symptom-based breast health risk screening model for academic demonstration.
+            </p>
+            <p class="warning">
+                This tool does not diagnose breast cancer. It only estimates risk from symptom inputs
+                and should never replace a doctor, imaging, or biopsy.
+            </p>
+        </section>
+
+        <section class="card">
+            <form method="post" class="form-grid">
+                <label>
+                    Age
+                    <input type="number" name="age" min="20" max="100" value="{{ form_data['age'] }}" required>
+                </label>
+
+                <label>
+                    Family history of breast cancer
+                    <select name="family_history">
+                        <option value="0" {% if form_data['family_history'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['family_history'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Breast lump
+                    <select name="breast_lump">
+                        <option value="0" {% if form_data['breast_lump'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['breast_lump'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Nipple discharge
+                    <select name="nipple_discharge">
+                        <option value="0" {% if form_data['nipple_discharge'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['nipple_discharge'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Breast pain
+                    <select name="breast_pain">
+                        <option value="0" {% if form_data['breast_pain'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['breast_pain'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Skin dimpling
+                    <select name="skin_dimpling">
+                        <option value="0" {% if form_data['skin_dimpling'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['skin_dimpling'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Redness
+                    <select name="redness">
+                        <option value="0" {% if form_data['redness'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['redness'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Swelling
+                    <select name="swelling">
+                        <option value="0" {% if form_data['swelling'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['swelling'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Change in breast shape/size
+                    <select name="shape_change">
+                        <option value="0" {% if form_data['shape_change'] == 0 %}selected{% endif %}>No</option>
+                        <option value="1" {% if form_data['shape_change'] == 1 %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <button type="submit">Predict Risk</button>
+            </form>
+        </section>
+
+        {% if result %}
+        <section class="result-card">
+            <h2>{{ result['label'] }}</h2>
+            <p><strong>Model confidence:</strong> {{ result['confidence'] }}</p>
+            <p>{{ result['suggestion'] }}</p>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
